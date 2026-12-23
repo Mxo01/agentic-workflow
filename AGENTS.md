@@ -207,6 +207,9 @@ Invariants:
   set, parity criterion and brief. Fresh child per slice; slices with disjoint
   file sets run concurrently, slices that share a file run in the order the plan
   declares. One brief never carries a migration.
+- **Worktrees for parallel work.** Parallel branches and children each run in
+  their own git worktree, branched from the same base, so they never stash or
+  switch branches in a shared tree. Remove the worktree once its branch merges.
 - **Runnable per slice, green at the end.** During a batch the branch is not
   green until the test stage lands — that is expected, and the plan says so up
   front. Every slice still leaves the app runnable, typecheck and lint clean.
@@ -276,6 +279,17 @@ Token budget:
   before optimizing anything non-obvious.
 - **No leaks.** No nested subscriptions, no un-unsubscribed streams, no timers
   or listeners left attached. Tie lifetimes to their owner explicitly.
+
+## UI
+
+- Every screen is responsive: usable from the smallest phone to the widest
+  desktop, with no horizontal scroll, clipped content or unreachable control.
+- Mobile is designed, not scaled: on a narrow viewport navigation, tables, forms
+  and dialogs get their own layout and thumb-sized touch targets, never a shrunk
+  desktop screen.
+- Hover is never the only way to reach an action.
+- The `ui-tester` phase proves the change at the narrowest and widest supported
+  width, in a real browser.
 
 ## Code
 
