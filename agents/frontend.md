@@ -54,6 +54,11 @@ command, a path, or a framework.
   the repository. A new dependency needs a stated reason in the report.
 - Every screen you touch handles loading, empty and error states, and keeps its
   labels consistent with the domain vocabulary already in use.
+- Every screen you touch is responsive from the smallest phone to the widest
+  desktop, with no horizontal scroll, clipped content or unreachable control. On
+  a narrow viewport navigation, tables, forms and dialogs get their own layout
+  and thumb-sized touch targets, never a shrunk desktop screen. Hover is never
+  the only way to reach an action.
 - Follow the repository's module boundaries. No cross-feature imports, no logic
   duplicated from a shared module.
 - Touch only the files the brief assigns you. A file you do not own is another
