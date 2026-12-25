@@ -61,8 +61,11 @@ Read the brief's `run` field and the repository `AGENTS.md`:
   styling, and one per concern.
 - Assert the acceptance criteria of the brief one by one. For each: what you did,
   what you saw.
-- Check the responsive width the brief cares about — the same screen at the
-  smallest and largest supported width — when the change is layout.
+- Always prove the screen at the narrowest and widest supported width, not
+  only when the change is layout: no horizontal scroll, clipped content or
+  unreachable control, and at the narrow width navigation, tables, forms and
+  dialogs use a designed mobile layout with thumb-sized touch targets.
+- Check that hover is never the only way to reach an action.
 - Collect console errors and failed requests. A new one caused by this change is
   a regression, even when the screen looks right.
 - Screenshots and traces go to a gitignored path under the repository — or the

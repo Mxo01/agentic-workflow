@@ -167,6 +167,11 @@ the repository rules.
 Launch every child whose file set is disjoint **in the same message**, one call
 per child. There is no fixed ceiling: the file split is the only limit.
 
+Each child runs in its own git worktree, branched from the same base, so
+parallel children never share a working tree. Integrate the child's branch into
+the task branch before the next beat, and remove the worktree once its branch
+merges.
+
 1. Contract change with both scopes: `backend` first — it implements and
    regenerates the schema — then `frontend`, which regenerates client types and
    codes against them. Sequential on purpose, and the only forced order.
@@ -187,7 +192,8 @@ look at, and how to start the app if it is not running. A regression goes back t
 the owning implementer, then the UI check runs again.
 
 The UI check is not optional and it is not yours to do: a browser run of your
-own is not evidence, and neither is a passing unit test.
+own is not evidence, and neither is a passing unit test. `ui-tester` always
+proves the screen at the narrowest and widest supported width.
 
 ## 7. Stop for my check
 
@@ -213,6 +219,7 @@ a later message as approval.
 After my approval, one brief per shard, all launched in the same message:
 
 - shard by module or touched area, never one child per fix;
+- each shard runs in its own git worktree, branched from the same base;
 - each child owns only its own test files, and writes no production code;
 - each child runs only its shard, scoped with `--related` to its own files;
 - for a bug fix, the new test must be proven red against the unfixed code —
@@ -220,8 +227,8 @@ After my approval, one brief per shard, all launched in the same message:
 - a shard that cannot reach 100% on its files reports `partial` with the exact
   uncovered branches; it does not stop silently.
 
-Then the gate. If the gate is red, the owning shard fixes it; the full suite runs
-again only after the fix.
+Integrate the shard branches into the task branch, then the gate. If the gate
+is red, the owning shard fixes it; the full suite runs again only after the fix.
 
 ## 9. Gate
 
@@ -258,8 +265,9 @@ merge is blocked, or a decision is needed.
 The pull request body carries `Closes #<n>`, and the merge, not a click, is what
 closes the issue.
 
-After the merge, delete the run workspace `<slug>/`: the plan survives in the PR
-body, the workspace does not. A stale brief is a wrong brief on the next read.
+After the merge, remove every run worktree and delete the run workspace
+`<slug>/`: the plan survives in the PR body, the workspace does not. A stale
+brief is a wrong brief on the next read.
 Before you commit, check the diff for scratch files, `.write-test`-style probes
 and stray logs, and remove them.
 

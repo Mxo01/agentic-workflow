@@ -52,6 +52,9 @@ Report a finding as blocking only when it is one of these:
   pointing outward, one concept defined twice;
 - scope: something changed outside the brief, a refactor bundled with a fix,
   dead code or debug output left behind;
+- ui: a screen that scrolls horizontally, clips content or leaves a control
+  unreachable at the narrowest or widest supported width, a shrunk desktop layout
+  on mobile instead of a designed one, or an action reachable only on hover;
 - data and secrets: credentials, tokens, real user data, unbounded query,
   destructive migration.
 

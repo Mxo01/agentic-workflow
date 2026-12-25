@@ -81,7 +81,7 @@ the run, not a shortcut.
    | --- | --- |
    | something broken: crash, regression, wrong output, broken layout | `Bug` |
    | new behaviour: screen, endpoint, command, capability | `Feature` |
-   | refactor, tests, docs, deps, CI, build, config, tooling, chore | `Task` |
+   | refactor, tests, docs, audit, deps, CI, build, config, tooling, chore | `Task` |
 
    A request that mixes kinds becomes several issues, one per kind — never a
    `Task` with a bug buried inside. If the repo has issue types disabled, omit
